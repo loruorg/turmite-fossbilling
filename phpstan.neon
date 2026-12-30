@@ -1,0 +1,13 @@
+# Run it in the folder of a FOSSBilling with its packages: tests/phpstan.sh
+parameters:
+    level: 6
+    paths:
+        - src/library/Payment/Adapter/Turmite
+    bootstrapFiles:
+        - phpstan-turmite-bootstrap.php
+    scanDirectories:
+        - src/library/Model
+        - src/library/Payment
+    universalObjectCratesClasses:
+        - RedBeanPHP\SimpleModel
+        - RedBeanPHP\OODBBean

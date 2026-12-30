@@ -1,0 +1,18 @@
+{
+  "manifest_version": 1,
+  "type": "payment-gateway",
+  "id": "turmite",
+  "name": "Turmite crypto payments",
+  "version": "1.0.0",
+  "description": "Accept Bitcoin, Monero, Ethereum, USDT, USDC and other coins on FOSSBilling invoices through your own Turmite server, a free and open source crypto payment gateway that you host yourself.",
+  "author": {
+    "name": "Turmite",
+    "url": "https://turmite.com"
+  },
+  "license": "MIT",
+  "homepage_url": "https://turmite.com/docs/fossbilling/",
+  "requires": {
+    "fossbilling": ">=0.8.9",
+    "php": ">=8.3"
+  }
+}

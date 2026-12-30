@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ["8.3", "8.4", "8.5"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - run: find Turmite tests -name '*.php' -print0 | xargs -0 -n1 php -l
+      - run: php tests/unit.php
+
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: FOSSBilling/FOSSBilling
+          ref: 0.8.9
+          path: fossbilling
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          coverage: none
+          extensions: bz2, gd, intl, pdo_mysql, zip
+          tools: php-cs-fixer:3.95.33
+      - run: php-cs-fixer check --diff
+      - run: composer install --no-interaction --no-progress --no-scripts
+        working-directory: fossbilling
+      - run: tests/phpstan.sh fossbilling
+
+  package:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./build.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: turmite
+          path: dist/turmite.zip
+          if-no-files-found: error
