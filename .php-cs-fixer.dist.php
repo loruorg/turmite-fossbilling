@@ -16,4 +16,4 @@ return (new PhpCsFixer\Config())
         'single_line_throw' => false,
         'yoda_style' => false,
     ])
-    ->setFinder(PhpCsFixer\Finder::create()->in(__DIR__)->append([__FILE__]));
+    ->setFinder(PhpCsFixer\Finder::create()->in([__DIR__ . '/Turmite', __DIR__ . '/tests'])->append([__FILE__]));
