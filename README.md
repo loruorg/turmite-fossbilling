@@ -14,7 +14,7 @@ The adapter holds no keys and no funds. It sends requests only to your Turmite s
 
 ## Install
 
-1. Download `turmite.zip` from the [latest release](https://github.com/loruorg/turmite-fossbilling/releases).
+1. Download `turmite.zip` from the [latest release](https://github.com/turmitehq/turmite-fossbilling/releases).
 2. Make the folder `library/Payment/Adapter/Turmite` on your FOSSBilling server and unpack the zip into it. The file `library/Payment/Adapter/Turmite/Turmite.php` must exist.
 3. In the admin area, open System > Payment Gateways, click New Payment Gateway and install Turmite.
 4. Open the gateway, fill in the settings, turn on Enabled and save.
@@ -54,4 +54,4 @@ Connect FOSSBilling to a Turmite server with `TURMITE_MODE=testnet` and pay an i
 
 ## License
 
-[MIT](LICENSE). The source of the server is in [loruorg/turmite](https://github.com/loruorg/turmite).
+[MIT](LICENSE). The source of the server is in [turmitehq/turmite](https://github.com/turmitehq/turmite).
